@@ -4,23 +4,13 @@ DEFINE=
 
 CC=gcc
 CFLAGS=-g -Wall $(INCLUDEFLAGS) $(DEFINE)
-# -fsanitize=address
-# LDFLAGS=-g -Wall
 LDLIBS=-lpthread -lm
-#-ljpeg
-# DEBUG=y
-# ifeq ($(DEBUG),y)
-# 	DEBUGFLAGS=-D DEBUG
-# endif
 
 NVCC=nvcc
 NVCCFLAGS=-O2 -arch=sm_80 -g -G $(INCLUDEFLAGS) --std c++17 $(DEFINE)
-# -Xcompiler -fsanitize=address
 
 CFILES=$(wildcard src/*.c)
 CUDAFILES=$(wildcard src/*.cu)
-# COBJ=$(subst src/,build/,$(subst .c,.o,$(CFILES)))
-# CUDAOBJ=$(subst src/,build/,$(subst .cu,.o,$(CUDAFILES)))
 OBJ=$(patsubst src/%.c,build/%.o,$(CFILES))
 OBJ+=$(patsubst src/%.cu,build/%.o,$(CUDAFILES))
 CDEP=$(patsubst src/%.c,dependencies/%.d,$(CFILES))
@@ -68,11 +58,6 @@ build: $(OBJ)
 run: build
 	./$(EXECNAME)
 
-# CPPFLAGS=$(shell pkg-config gtest_main --cflags --libs) 
-# CPPFLAGS=-L./lib/usr/local/lib -I ./lib/usr/local/include -I tests/include -DGTEST_HAS_PTHREAD=1 
-#-lgtest_main -lgtest
-# LDLIBS+=$(shell pkg-config gtest_main --libs --cflags) -ljpeg -lgtest_main
-# tests/build/%.o:NVCCFLAGS+=-I src
 TESTFLAGS=-I tests/include -I lib/usr/local/include
 GTESTLIB=lib/usr/local/lib/libgtest.a lib/usr/local/lib/libgtest_main.a
 

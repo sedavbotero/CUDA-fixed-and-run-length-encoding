@@ -17,6 +17,7 @@ find_differing_neighbours(unsigned char *data,
                        : 0;
 }
 
+// Writes the indices of the last element in a segment to segment_ends
 __global__ void find_segment_end(unsigned int *scan_result,
                                  unsigned *segment_ends, size_t len) {
 

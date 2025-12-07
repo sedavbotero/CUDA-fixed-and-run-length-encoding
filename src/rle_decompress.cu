@@ -13,6 +13,7 @@ __global__ void uchar_array_to_uint_array(unsigned char *chars,
   ints[global_thread_id] = chars[global_thread_id] + 1;
 }
 
+// performa a scan on the vector of repetitions
 __host__ void cumsum_repetitions(unsigned int **result, struct rle_data *rle,
                                  unsigned int compressed_array_length) {
   unsigned int *repetition_cumsums;

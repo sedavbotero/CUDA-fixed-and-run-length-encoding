@@ -52,6 +52,10 @@ Do testów jednostkowych używany jest [gtest](https://google.github.io/googlete
 który wymaga `cmake` do kompilacji. W testach end-to-end wykorzystałem `python` z `numpy`
 do wygenerowania plików testowych
 
+Aby skompilować program na gpuNode należy zmienić wartość zmiennej `NVCCFLAGS` w `Makefile`,
+aby `-arch=sm_80` zamienić na `-arch=sm_35`. Analogiczne zmiany mogą być wymagane na innych
+starych kartach.
+
 #### Makra
 
 Makra do kompilacji można przekazywać do `make` poprzez zmienną `DEFINE`.
@@ -83,6 +87,11 @@ Aby to uzyskać, wykorzystuje nowego Scana na tablicy, która nam mówi ilukrotn
 W ten sposób otrzymuję przesunięcia, jakie muszę wykonać na tablicy z pierwszego etapu.
 
 W dekompresji jest prosto, jako że wystarczy zrobić skan tablicy powtórzeń.
+
+Ważną uwagą jest fakt, że wartość pod `repetitions` w `struct rle_data` nie odpowiada wprost
+liczebności danego bajta, gdyż wartość ta pomniejszona jest o 1. Dzieje się tak, gdyż
+nigdy nie zapiszemy 0 wystąpień danego bajta, więc byłoby to marnotractwo reprezentacji. Stąd
+wartość `repetions[0]` równa 3 oznacza, że pierwsza wartość wystąpiła czterokrotnie.
 
 #### FLE
 

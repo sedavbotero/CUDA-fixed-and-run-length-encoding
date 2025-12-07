@@ -48,6 +48,9 @@ __device__ int block_cumsum(int val) {
   return val;
 }
 
+/*
+ * Run block_cumsum on an array
+ */
 __global__ void run_cumsum(unsigned int *array,
                            unsigned int *last_sums_in_chunks,
                            unsigned int array_length) {
